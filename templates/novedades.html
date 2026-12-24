@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novedades | Gatos Investigadores · SEM Montessori</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-wrapper">
+                {% for msg in messages %}
+                    <div class="flash-alert" role="alert">{{ msg }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand-logo">
+                <span class="brand-mark">G</span>
+                <span class="brand-text">
+                    <strong>Gatos</strong>
+                    <small>Investigadores</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="{{ url_for('index') }}" class="nav-link">Inicio</a>
+                <a href="{{ url_for('historia') }}" class="nav-link">Historia</a>
+                <a href="{{ url_for('novedades') }}" class="nav-link active">Novedades</a>
+                <a href="{{ url_for('obras') }}" class="nav-link">Obras</a>
+                <a href="{{ url_for('recuerdos') }}" class="nav-link">Recuerdos</a>
+            </nav>
+
+            <div class="header-actions">
+                {% if rol in ['admin', 'editor'] %}
+                    <span class="role-pill">{{ usuario_nombre }} · {{ rol }}</span>
+                    <a href="{{ url_for('control') }}" class="btn-outline-sm">Panel</a>
+                    <a href="{{ url_for('logout', next=request.path) }}" class="btn-outline-sm">Salir</a>
+                {% else %}
+                    <button type="button" id="btnAbrirModal" class="btn-pill">Conversemos</button>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Presentación y aviso -->
+        <section class="subpage-hero">
+            <div class="container">
+                <span class="breadcrumb-text">Inicio / Novedades</span>
+                <span class="eyebrow">LO QUE ESTAMOS CONVERSANDO</span>
+                <h1>Novedades y bitácoras del semillero</h1>
+                <p class="lead-copy">
+                    Encuentros recientes, avances de investigación escolar, convocatorias abiertas y registros en movimiento.
+                </p>
+
+                <div class="notice-banner">
+                    <strong>Aviso editorial:</strong> Parte de los registros de esta sección corresponden a muestras organizativas del archivo en actualización continua.
+                </div>
+            </div>
+        </section>
+
+        <!-- Novedad destacada -->
+        <section class="featured-band">
+            <div class="container">
+                <div class="featured-card">
+                    <div>
+                        <span class="eyebrow-light">NOVEDAD DESTACADA</span>
+                        <h2>Conversatorio abierto: preguntas que nacen en el barrio</h2>
+                        <p>
+                            Reunimos a estudiantes, docentes y vecinos para compartir cómo formulamos preguntas de investigación a partir de lo cotidiano.
+                        </p>
+                    </div>
+                    <a href="#contacto" class="btn-yellow">Participar en la conversación ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feed de novedades y convocatorias del semillero -->
+        <section class="content-band">
+            <div class="container">
+                <span class="eyebrow-accent">FEED DE NOVEDADES</span>
+                <h2>Bitácoras y convocatorias</h2>
+
+                <div class="feed-grid">
+                    <article class="feed-card">
+                        <span class="card-tag">BITÁCORA</span>
+                        <h3>Recorrido por esquinas y relatos de Castilla</h3>
+                        <p>Notas de campo sobre espacios de encuentro comunitario y cambios percibidos en el entorno.</p>
+                    </article>
+
+                    <article class="feed-card">
+                        <span class="card-tag">CONVOCATORIA DEL SEMILLERO</span>
+                        <h3>Llamado a nuevas historias y dibujos escolares</h3>
+                        <p>Invitamos a grupos y familias a sumar crónicas, fotografías o cartografías al archivo.</p>
+                    </article>
+
+                    <article class="feed-card">
+                        <span class="card-tag">ENCUENTRO</span>
+                        <h3>Taller de lectura crítica y ciencia escolar</h3>
+                        <p>Espacio metodológico para revisar fuentes locales y contrastar miradas del territorio.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto y preguntas -->
+        <section id="contacto" class="questions-section">
+            <div class="container questions-grid">
+                <div class="questions-info">
+                    <span class="eyebrow-accent">CONTACTO Y PREGUNTAS</span>
+                    <h2>¿Tienes una novedad o propuesta?</h2>
+                    <p>
+                        Cuéntanos qué están investigando o qué actividad te gustaría proponer para el semillero.
+                    </p>
+                </div>
+
+                <form class="questions-form" action="{{ url_for('index') }}" method="POST">
+                    <div class="form-row-2">
+                        <div class="field">
+                            <label for="nombre">Tu nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamas?" required>
+                        </div>
+                        <div class="field">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="Para responderte" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="pregunta">Tu pregunta o novedad</label>
+                        <textarea id="pregunta" name="pregunta" rows="4" placeholder="Cuéntanos qué te gustaría conversar..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-dark">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>Gatos Investigadores · SEM Montessori</strong>
+                <p>Archivo escolar, memoria del territorio y ciencia en comunidad · Castilla, Medellín.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{{ url_for('index') }}">Inicio</a>
+                <a href="{{ url_for('historia') }}">Historia</a>
+                <a href="{{ url_for('obras') }}">Obras</a>
+                <a href="{{ url_for('recuerdos') }}">Recuerdos</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modalVerificacion" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <div class="modal-card">
+            <h3 id="modalTitulo">Verificación de Acceso</h3>
+            <p>Ingresa tus credenciales para gestionar contenidos del portal.</p>
+            <form action="{{ url_for('login') }}" method="POST">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <div class="field">
+                    <label for="email">Correo institucional</label>
+                    <input type="email" id="email" name="email" placeholder="admin@montessori.edu" required>
+                </div>
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btnCancelarModal" class="btn-ghost">Cancelar</button>
+                    <button type="submit" class="btn-dark">Acceder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

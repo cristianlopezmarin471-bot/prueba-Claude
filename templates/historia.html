@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia | Gatos Investigadores · SEM Montessori</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-wrapper">
+                {% for msg in messages %}
+                    <div class="flash-alert" role="alert">{{ msg }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand-logo">
+                <span class="brand-mark">G</span>
+                <span class="brand-text">
+                    <strong>Gatos</strong>
+                    <small>Investigadores</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="{{ url_for('index') }}" class="nav-link">Inicio</a>
+                <a href="{{ url_for('historia') }}" class="nav-link active">Historia</a>
+                <a href="{{ url_for('novedades') }}" class="nav-link">Novedades</a>
+                <a href="{{ url_for('obras') }}" class="nav-link">Obras</a>
+                <a href="{{ url_for('recuerdos') }}" class="nav-link">Recuerdos</a>
+            </nav>
+
+            <div class="header-actions">
+                {% if rol in ['admin', 'editor'] %}
+                    <span class="role-pill">{{ usuario_nombre }} · {{ rol }}</span>
+                    <a href="{{ url_for('control') }}" class="btn-outline-sm">Panel</a>
+                    <a href="{{ url_for('logout', next=request.path) }}" class="btn-outline-sm">Salir</a>
+                {% else %}
+                    <button type="button" id="btnAbrirModal" class="btn-pill">Conversemos</button>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Presentación de página -->
+        <section class="subpage-hero">
+            <div class="container subpage-hero-grid">
+                <div>
+                    <span class="breadcrumb-text">Inicio / Historia</span>
+                    <span class="eyebrow">RAÍCES Y TRAYECTORIA</span>
+                    <h1>Historia del semillero y del territorio</h1>
+                    <p class="lead-copy">
+                        Cómo nació la pregunta por el barrio, qué conversaciones sostuvieron la ciencia escolar y por qué la memoria sigue guiando nuestro caminar.
+                    </p>
+                </div>
+                <div class="media-placeholder">
+                    <span>Panorama del territorio · Castilla, Comuna 5</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relato de origen y declaración de propósito -->
+        <section class="content-band">
+            <div class="container two-col-editorial">
+                <article class="editorial-card">
+                    <span class="eyebrow-accent">RELATO DE ORIGEN</span>
+                    <h2>De la curiosidad en el aula a la lectura del barrio</h2>
+                    <p>
+                        El semillero comenzó reconociendo que las preguntas de los estudiantes no están separadas de las calles, quebradas, esquinas y memorias cotidianas que habitan.
+                    </p>
+                    <p>
+                        Observar con rigor y escuchar a quienes conocen el entorno permitió convertir el aula en un espacio de investigación viva.
+                    </p>
+                </article>
+
+                <article class="editorial-card card-sage">
+                    <span class="eyebrow">DECLARACIÓN DE PROPÓSITO</span>
+                    <h2>Investigar para comprender, cuidar y transformar</h2>
+                    <p>
+                        Sostenemos una ciencia escolar cercana a la vida comunitaria, donde el pensamiento crítico se cultiva junto con el respeto por las historias locales.
+                    </p>
+                    <ul class="clean-list">
+                        <li>Acompañar procesos formativos desde la escuela.</li>
+                        <li>Tejer puentes entre saberes académicos y barriales.</li>
+                        <li>Conservar registros que sirvan a nuevas generaciones.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Escuela y barrio / Memoria que permanece -->
+        <section class="timeline-section">
+            <div class="container">
+                <span class="eyebrow-accent">ESCUELA Y BARRIO · MEMORIA QUE PERMANECE</span>
+                <h2>Hitos que marcaron el camino</h2>
+
+                <div class="timeline-list">
+                    <div class="timeline-item">
+                        <span class="timeline-step">Etapa 01</span>
+                        <div>
+                            <h3>Primeras cartografías y caminatas de reconocimiento</h3>
+                            <p>Identificación de lugares significativos, relatos vecinales y dinámicas propias de Castilla.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-step">Etapa 02</span>
+                        <div>
+                            <h3>Consolidación del método cualitativo escolar</h3>
+                            <p> Sistematización de bitácoras, entrevistas y preguntas abiertas para investigar en comunidad.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-step">Etapa 03</span>
+                        <div>
+                            <h3>Apertura del archivo y diálogo interinstitucional</h3>
+                            <p>Compartir obras, narrativas y recuerdos para que otras escuelas impulsen sus propios proyectos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto y preguntas -->
+        <section id="contacto" class="questions-section">
+            <div class="container questions-grid">
+                <div class="questions-info">
+                    <span class="eyebrow-accent">CONTACTO Y PREGUNTAS</span>
+                    <h2>¿Conoces una historia de este recorrido?</h2>
+                    <p>
+                        Escríbenos si formas parte de la comunidad educativa o deseas aportar memorias sobre el origen del semillero.
+                    </p>
+                </div>
+
+                <form class="questions-form" action="{{ url_for('index') }}" method="POST">
+                    <div class="form-row-2">
+                        <div class="field">
+                            <label for="nombre">Tu nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamas?" required>
+                        </div>
+                        <div class="field">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="Para responderte" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="pregunta">Tu pregunta o memoria</label>
+                        <textarea id="pregunta" name="pregunta" rows="4" placeholder="Cuéntanos qué deseas compartir..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-dark">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>Gatos Investigadores · SEM Montessori</strong>
+                <p>Archivo escolar, memoria del territorio y ciencia en comunidad · Castilla, Medellín.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{{ url_for('index') }}">Inicio</a>
+                <a href="{{ url_for('novedades') }}">Novedades</a>
+                <a href="{{ url_for('obras') }}">Obras</a>
+                <a href="{{ url_for('recuerdos') }}">Recuerdos</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modalVerificacion" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <div class="modal-card">
+            <h3 id="modalTitulo">Verificación de Acceso</h3>
+            <p>Ingresa tus credenciales para gestionar contenidos del portal.</p>
+            <form action="{{ url_for('login') }}" method="POST">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <div class="field">
+                    <label for="email">Correo institucional</label>
+                    <input type="email" id="email" name="email" placeholder="admin@montessori.edu" required>
+                </div>
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btnCancelarModal" class="btn-ghost">Cancelar</button>
+                    <button type="submit" class="btn-dark">Acceder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

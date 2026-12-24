@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatos Investigadores | SEM Montessori</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-wrapper">
+                {% for msg in messages %}
+                    <div class="flash-alert" role="alert">{{ msg }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Navegación principal -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand-logo" aria-label="Gatos Investigadores Inicio">
+                <span class="brand-mark">G</span>
+                <span class="brand-text">
+                    <strong>Gatos</strong>
+                    <small>Investigadores</small>
+                </span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="{{ url_for('index') }}" class="nav-link active">Inicio</a>
+                <a href="{{ url_for('historia') }}" class="nav-link">Historia</a>
+                <a href="{{ url_for('novedades') }}" class="nav-link">Novedades</a>
+                <a href="{{ url_for('obras') }}" class="nav-link">Obras</a>
+                <a href="{{ url_for('recuerdos') }}" class="nav-link">Recuerdos</a>
+            </nav>
+
+            <div class="header-actions">
+                {% if rol in ['admin', 'editor'] %}
+                    <span class="role-pill">{{ usuario_nombre }} · {{ rol }}</span>
+                    <a href="{{ url_for('control') }}" class="btn-outline-sm">Panel</a>
+                    <a href="{{ url_for('logout', next=request.path) }}" class="btn-outline-sm">Salir</a>
+                {% else %}
+                    <button type="button" id="btnAbrirModal" class="btn-pill">Conversemos</button>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bienvenida al archivo / Hero -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow">ESCUELA, TERRITORIO Y MEMORIA · CASTILLA</span>
+                    <h1>Gatos Investigadores: Transformando el territorio a través de la ciencia escolar</h1>
+                    <p class="hero-subtitle">
+                        Un archivo vivo donde la escuela, la memoria barrial y la investigación se encuentran para comprender y cuidar lo que habitamos.
+                    </p>
+
+                    <form id="searchForm" class="search-bar" action="#explorar" method="GET">
+                        <input
+                            type="search"
+                            id="searchInput"
+                            name="q"
+                            placeholder="Busca historias, personajes o calles de Castilla..."
+                            aria-label="Buscar historias, personajes o calles de Castilla"
+                        >
+                        <button type="submit" aria-label="Buscar">Buscar</button>
+                    </form>
+                </div>
+
+                <div class="hero-media">
+                    <div class="media-placeholder">
+                        <span>Fotografía territorial · Castilla, Medellín</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tarjetas de secciones principales -->
+        <section id="explorar" class="sections-strip">
+            <div class="container cards-4">
+                <a href="{{ url_for('historia') }}" class="section-card" data-keywords="historia raices origen semillero barrio">
+                    <span class="card-tag">01</span>
+                    <h2>Historia</h2>
+                    <p>Las raíces de nuestro semillero y el camino compartido con el barrio.</p>
+                </a>
+
+                <a href="{{ url_for('novedades') }}" class="section-card" data-keywords="novedades bitacoras convocatorias conversando">
+                    <span class="card-tag">02</span>
+                    <h2>Novedades</h2>
+                    <p>Lo que estamos conversando, bitácoras recientes y convocatorias.</p>
+                </a>
+
+                <a href="{{ url_for('obras') }}" class="section-card" data-keywords="obras investigacion narrativas pictoricas cartilla">
+                    <span class="card-tag">03</span>
+                    <h2>Obras</h2>
+                    <p>Investigar, narrar y crear desde la ciencia escolar y el aula.</p>
+                </a>
+
+                <a href="{{ url_for('recuerdos') }}" class="section-card" data-keywords="recuerdos album memoria fotografias barrio">
+                    <span class="card-tag">04</span>
+                    <h2>Recuerdos</h2>
+                    <p>El barrio en nuestra memoria colectiva y archivo de imágenes.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- El territorio que habitamos -->
+        <section class="territory-banner">
+            <div class="container territory-inner">
+                <span class="location-badge">CASTILLA · COMUNA 5 · MEDELLÍN</span>
+                <p>
+                    El barrio no es solo donde vivimos.<br>
+                    <strong>También es lo que podemos aprender juntos.</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- Bloque destacado: Investigación y método -->
+        <section class="method-banner">
+            <div class="container method-grid">
+                <div class="method-text">
+                    <span class="eyebrow-light">OBRAS · INVESTIGACIÓN</span>
+                    <h2>La curiosidad también tiene un método.</h2>
+                    <p>
+                        La cartilla <em>Investigación Cualitativa y Transformación</em> es una puerta de entrada a la ciencia escolar: observar el territorio, escuchar a otros y pensar críticamente.
+                    </p>
+                    <a href="{{ url_for('obras') }}" class="btn-yellow">Explora la cartilla ↗</a>
+                </div>
+
+                <div class="method-card-preview">
+                    <div class="book-mock">
+                        <small>RECURSO DEL SEMILLERO</small>
+                        <h3>Investigación Cualitativa y Transformación</h3>
+                        <span>Cartilla metodológica · Semillero</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Narrar y crear / Pictóricas -->
+        <section class="creative-section">
+            <div class="container">
+                <div class="section-head-row">
+                    <div>
+                        <span class="eyebrow-accent">OBRAS · OTRAS FORMAS DE INVESTIGAR</span>
+                        <h2>Las historias también se escriben y se pintan</h2>
+                    </div>
+                    <a href="{{ url_for('obras') }}" class="btn-ghost">Conoce las obras ↗</a>
+                </div>
+
+                <div class="two-col-cards">
+                    <a href="{{ url_for('obras') }}" class="creative-card">
+                        <div class="creative-thumb thumb-narrativas">Narrativas</div>
+                        <h3>Narrativas ↗</h3>
+                        <p>Crónicas, entrevistas e historias para escuchar el barrio desde sus propias voces.</p>
+                    </a>
+
+                    <a href="{{ url_for('obras') }}" class="creative-card">
+                        <div class="creative-thumb thumb-pictoricas">Pictóricas</div>
+                        <h3>Pictóricas ↗</h3>
+                        <p>Murales, dibujos y cartografías visuales: otras maneras de imaginar el territorio.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comunidad y aportes -->
+        <section class="community-section">
+            <div class="container">
+                <span class="eyebrow-accent">LO QUE BUSCAMOS CONSTRUIR</span>
+                <h2>El aprendizaje deja huella en comunidad</h2>
+                <p class="community-lead">
+                    Nuestro horizonte no es solo una cifra: es cuidar la memoria, cultivar el pensamiento crítico y hacer lugar a la paz.
+                </p>
+
+                <div class="pillars-3">
+                    <article class="pillar-item">
+                        <h3>Voces que se escuchan</h3>
+                        <p>La memoria se construye con estudiantes, familias, docentes y vecinos.</p>
+                    </article>
+                    <article class="pillar-item">
+                        <h3>Aprender para la paz</h3>
+                        <p>Una escuela que pregunta, reconoce el medio y abre posibilidades de transformación.</p>
+                    </article>
+                    <article class="pillar-item">
+                        <h3>Saberes que se comparten</h3>
+                        <p>Un camino para que otras escuelas imaginen sus propios semilleros.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto y preguntas -->
+        <section id="contacto" class="questions-section">
+            <div class="container questions-grid">
+                <div class="questions-info">
+                    <span class="eyebrow-accent">CONTACTO · COMUNIDAD EDUCATIVA</span>
+                    <h2>Espacio para preguntas</h2>
+                    <p>
+                        ¿Quieres crear un semillero en la escuela? ¿Tienes una memoria de Castilla para compartir? Empecemos por una pregunta y construyamos en comunidad.
+                    </p>
+                </div>
+
+                <form class="questions-form" action="{{ url_for('index') }}" method="POST">
+                    <div class="form-row-2">
+                        <div class="field">
+                            <label for="nombre">Tu nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamas?" required>
+                        </div>
+                        <div class="field">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="Para responderte" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="pregunta">Tu pregunta o memoria</label>
+                        <textarea id="pregunta" name="pregunta" rows="4" placeholder="Cuéntanos, qué te gustaría conversar..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-dark">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>Gatos Investigadores · SEM Montessori</strong>
+                <p>Archivo escolar, memoria del territorio y ciencia en comunidad · Castilla, Medellín.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{{ url_for('historia') }}">Historia</a>
+                <a href="{{ url_for('novedades') }}">Novedades</a>
+                <a href="{{ url_for('obras') }}">Obras</a>
+                <a href="{{ url_for('recuerdos') }}">Recuerdos</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de acceso / verificación -->
+    <div id="modalVerificacion" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <div class="modal-card">
+            <h3 id="modalTitulo">Verificación de Acceso</h3>
+            <p>Ingresa tus credenciales para gestionar contenidos del portal.</p>
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <input type="hidden" name="next" value="{{ request.path }}">
+
+                <div class="field">
+                    <label for="email">Correo institucional</label>
+                    <input type="email" id="email" name="email" placeholder="admin@montessori.edu" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btnCancelarModal" class="btn-ghost">Cancelar</button>
+                    <button type="submit" class="btn-dark">Acceder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
